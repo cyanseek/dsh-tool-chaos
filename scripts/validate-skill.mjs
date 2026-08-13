@@ -81,8 +81,6 @@ if (existsSync(source) && existsSync(local)) {
 for (const path of [
   'prompts/run-experiment.md',
   'prompts/run-experiment.zh-CN.md',
-  'prompts/maintainer-build-prompt.md',
-  'prompts/maintainer-build-prompt.zh-CN.md',
   'schemas/chaos-run.schema.json',
   'schemas/scenario.schema.json',
 ]) {

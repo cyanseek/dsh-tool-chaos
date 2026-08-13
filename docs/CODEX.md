@@ -1,9 +1,18 @@
 # Codex integration
 
-## Recommended installation
+## Source-checkout installation
 
 ```bash
-npx -y dsh-tool-chaos setup --codex --json
+git clone https://github.com/cyanseek/dsh-tool-chaos.git
+cd dsh-tool-chaos
+npm ci
+npm run build
+npm pack --silent
+node bin/dsh-tool-chaos.mjs setup \
+  --profile chaos-demo \
+  --source ./dsh-tool-chaos-0.1.0-next.0.tgz \
+  --codex \
+  --json
 ```
 
 This installs both:
@@ -11,13 +20,19 @@ This installs both:
 - a Codex marketplace plugin named `dsh-tool-chaos@dsh-tool-chaos`;
 - an independent Agent Skill fallback at `~/.agents/skills/dsh-chaos-test`.
 
-Restart or start a new Codex thread, then invoke:
+Restart or start a new Codex thread in the checkout, then invoke:
 
 ```text
 $dsh-chaos-test Prove that this workflow retries once after a transient web tool failure.
 ```
 
-The double installation is deliberate. The plugin is the discoverable, managed channel; the standalone Skill keeps the workflow available across local marketplace/cache regressions.
+The command installs both discovery surfaces. Until the first npm prerelease is published, execute the CLI from this checkout; an out-of-tree Skill fallback cannot fetch `dsh-tool-chaos` from npm yet.
+
+After npm publication, the equivalent setup command will be:
+
+```bash
+npx -y dsh-tool-chaos setup --codex --json
+```
 
 ## Repository-development installation
 
@@ -41,7 +56,7 @@ Do not point a marketplace entry at the repository root. The plugin lives in `pl
 ## Direct `codex exec`
 
 ```bash
-npx -y dsh-tool-chaos codex \
+node bin/dsh-tool-chaos.mjs codex \
   "Test Code Mode nested-call recovery when the first web sub-call fails"
 ```
 
@@ -75,7 +90,7 @@ The plugin itself needs no OpenAI API key. Codex CLI uses the user's existing Co
 The most reliable local execution surface is Codex CLI because it already supplies a repository-aware shell sandbox. For custom API orchestration, obtain the autonomous prompt with:
 
 ```bash
-npx -y dsh-tool-chaos prompt --lang en "your requirement"
+node bin/dsh-tool-chaos.mjs prompt --lang en "your requirement"
 ```
 
 Send that prompt to a coding-agent runtime that has an authorized local shell, then let it call the CLI JSON API. A plain text-only Responses API call cannot run local DSH commands by itself; the host application must provide the tool loop and sandbox.

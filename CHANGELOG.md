@@ -11,6 +11,12 @@ All notable changes are documented here. The format follows Keep a Changelog and
 - Machine-facing `doctor`, `setup`, `init`, `run`, `verify`, and Codex automation commands.
 - Baseline, dry-run, and experiment run modes with JSON/Markdown evidence.
 - Open-source governance and security documents.
+- Pinned GitHub-source install, repeat-install, uninstall, and reinstall compatibility evidence.
+
+### Changed
+
+- Reworked the bilingual README around verified installation, safety, evidence, and compatibility.
+- Removed maintainer-only planning, research, launch, and build-prompt material from the public distribution.
 
 ## [0.1.0-next.0] - 2026-08-14
 

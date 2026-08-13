@@ -9,10 +9,14 @@ codex plugin marketplace add /absolute/path/to/dsh-tool-chaos
 codex plugin add dsh-tool-chaos@dsh-tool-chaos
 ```
 
-The recommended end-user path is more robust because it also installs a standalone Agent Skill fallback:
+From this repository checkout, install the managed plugin and standalone Skill fallback with:
 
 ```bash
-npx -y dsh-tool-chaos setup --codex
+npm run build
+npm pack --silent
+node bin/dsh-tool-chaos.mjs setup \
+  --source ./dsh-tool-chaos-0.1.0-next.0.tgz \
+  --codex
 ```
 
-Start a new Codex thread and invoke `$dsh-chaos-test`.
+Start a new Codex thread in the checkout and invoke `$dsh-chaos-test`. The shorter `npx dsh-tool-chaos ...` route becomes available only after the npm prerelease is published.

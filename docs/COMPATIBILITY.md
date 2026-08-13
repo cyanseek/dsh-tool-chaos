@@ -15,9 +15,9 @@ A declared range is not the same as a tested matrix.
 
 | Package version | DSH line | Node | Unit/runtime adapter | Real profile install | Headless run | Nested dispatch |
 |---|---|---|---|---|---|---|
-| 0.1.0-next.0 | 0.1.0-rc.6 | 24.11.1 local; 22.19.0/24.x GitHub CI pass | 32 tests pass | tarball add + repeat add + dump pass | read-only dry-run preview pass | real rc.6 registry test passes |
+| 0.1.0-next.0 | 0.1.0-rc.6 | 24.11.1 local; 22.19.0/24.x GitHub CI pass | 32 tests pass | tarball and pinned GitHub source add/repeat/dump pass; GitHub uninstall/reinstall pass with pnpm 11.7.0 | read-only dry-run preview pass | real rc.6 registry test passes |
 
-Evidence date: August 14, 2026. The headless run used an isolated DSH home, a synthetic read-only file, one observed dry-run decision, no injected fault, and an unchanged successful tool result.
+Evidence date: August 14, 2026. The headless run used an isolated DSH home, a synthetic read-only file, one observed dry-run decision, no injected fault, and an unchanged successful tool result. The GitHub-source gate pinned commit `30221b008cd4b7a52291cdffbf8e26ce80180b2c`; pnpm required the exact codeload package key under profile-local `allowBuilds` before running the Git dependency's `prepare` script.
 
 Update this table only with stored CI or release evidence.
 
