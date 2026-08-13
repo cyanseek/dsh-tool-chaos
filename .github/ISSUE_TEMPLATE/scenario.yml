@@ -1,0 +1,51 @@
+name: Scenario proposal
+description: Propose a reusable deterministic resilience scenario.
+title: "[scenario] "
+labels: [scenario]
+body:
+  - type: input
+    id: need
+    attributes:
+      label: Protected user need
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Falsifiable hypothesis
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: Primary action
+      options: [error, abort, delay, deny, block]
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Narrow target tool/glob and scope
+    validations:
+      required: true
+  - type: textarea
+    id: oracle
+    attributes:
+      label: Recovery oracle and forbidden side effects
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Existing evidence or implementation notes
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Scenario rules
+      options:
+        - label: The scenario is deterministic and bounded.
+          required: true
+        - label: It does not require production or external destructive effects.
+          required: true
+        - label: It can begin with dry-run matching.
+          required: true

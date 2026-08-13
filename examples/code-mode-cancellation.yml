@@ -1,0 +1,25 @@
+# Directly usable overlay that targets nested Code Mode calls only.
+- id: tool-chaos
+  config:
+    enabled: true
+    dryRun: false
+    seed: 'code-mode-cancel-v1'
+    allowGlobalWildcard: false
+    rules:
+      - id: 'abort-nested-tests'
+        tool: 'bash'
+        action: abort
+        scope: nested
+        argumentsPattern: 'npm (test|run test)'
+        probability: 1
+        afterMatches: 0
+        every: 1
+        maxInjections: 1
+        delayMs: 250
+        message: 'deterministic cancellation of one nested test command'
+
+- id: tool-chaos-reporter
+  disabled: false
+  config:
+    prefix: 'DSH_TOOL_CHAOS_EVENT '
+    includeDryRun: true

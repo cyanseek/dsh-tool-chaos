@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes are documented here. The format follows Keep a Changelog and the project uses Semantic Versioning.
+
+## [Unreleased]
+
+### Added
+
+- Codex plugin marketplace layout and `$dsh-chaos-test` Agent Skill.
+- JSONL decision reporter.
+- Machine-facing `doctor`, `setup`, `init`, `run`, `verify`, and Codex automation commands.
+- Baseline, dry-run, and experiment run modes with JSON/Markdown evidence.
+- Open-source governance and security documents.
+
+## [0.1.0-next.0] - 2026-08-14
+
+### Added
+
+- Deterministic rule engine.
+- DSH pre/around/post tool-pipeline adapters.
+- Safe defaults and five initial fault actions.
+- Initial tests, examples, and bilingual documentation.
+
+[Unreleased]: https://github.com/cyanseek/dsh-tool-chaos/compare/v0.1.0-next.0...HEAD
+[0.1.0-next.0]: https://github.com/cyanseek/dsh-tool-chaos/releases/tag/v0.1.0-next.0

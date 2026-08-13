@@ -1,0 +1,31 @@
+name: release-artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dsh-tool-chaos-package
+          path: '*.tgz'
+          if-no-files-found: error
+          retention-days: 30
+
+# This workflow intentionally does not publish to npm or create a GitHub
+# release. Publishing remains an explicit maintainer action.

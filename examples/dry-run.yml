@@ -1,0 +1,25 @@
+# Directly usable with: dsh-tool-chaos run --mode dry-run --patch examples/dry-run.yml ...
+- id: tool-chaos
+  config:
+    enabled: true
+    dryRun: true
+    seed: 'preview-v1'
+    allowGlobalWildcard: false
+    rules:
+      - id: 'preview-flaky-web'
+        tool: 'web_*'
+        action: error
+        scope: all
+        argumentsPattern: ''
+        probability: 0.25
+        afterMatches: 0
+        every: 1
+        maxInjections: 10
+        delayMs: 1000
+        message: 'dry-run preview of a deterministic web failure'
+
+- id: tool-chaos-reporter
+  disabled: false
+  config:
+    prefix: 'DSH_TOOL_CHAOS_EVENT '
+    includeDryRun: true

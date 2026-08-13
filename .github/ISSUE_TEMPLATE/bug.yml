@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a reproducible defect in the plugin, reporter, CLI, Skill, or schemas.
+title: "[bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include credentials or private session logs. Use SECURITY.md for vulnerabilities.
+  - type: input
+    id: version
+    attributes:
+      label: dsh-tool-chaos version or commit
+    validations:
+      required: true
+  - type: input
+    id: dsh
+    attributes:
+      label: DSH version
+      placeholder: output of dsh --version
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and Node version
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - Runtime plugin
+        - Reporter
+        - CLI
+        - Agent Skill
+        - Schema/template
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include an isolated profile, complete patch config, and deterministic seed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior and redacted evidence
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I reproduced this in a disposable profile.
+          required: true
+        - label: I removed secrets and unrelated session data.
+          required: true
+        - label: I searched existing issues.
+          required: true

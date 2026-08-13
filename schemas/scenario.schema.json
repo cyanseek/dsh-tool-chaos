@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/cyanseek/dsh-tool-chaos/main/schemas/scenario.schema.json",
+  "title": "DSH Tool Chaos Scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "requirement", "steadyState", "recoveryOracle", "forbiddenSideEffects", "rule"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+    "requirement": { "type": "string", "minLength": 1 },
+    "steadyState": { "type": "string", "minLength": 1 },
+    "recoveryOracle": { "type": "string", "minLength": 1 },
+    "forbiddenSideEffects": { "type": "array", "items": { "type": "string" } },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "tool", "action", "scope", "probability", "afterMatches", "every", "maxInjections", "delayMs"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+        "tool": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "action": { "enum": ["deny", "error", "delay", "abort", "block"] },
+        "scope": { "enum": ["all", "root", "nested"] },
+        "argumentsPattern": { "type": "string", "maxLength": 1024 },
+        "probability": { "type": "number", "minimum": 0, "maximum": 1 },
+        "afterMatches": { "type": "integer", "minimum": 0 },
+        "every": { "type": "integer", "minimum": 1 },
+        "maxInjections": { "type": "integer", "minimum": 1 },
+        "delayMs": { "type": "integer", "minimum": 1 },
+        "message": { "type": "string", "maxLength": 1024 }
+      }
+    }
+  }
+}

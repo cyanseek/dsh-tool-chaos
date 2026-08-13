@@ -1,0 +1,20 @@
+# Safe bundle defaults: the plugin is installed and observable but cannot alter
+# tool execution until an administrator explicitly enables it and turns dryRun
+# off. The reporter is safe while the main plugin is disabled because no
+# decisions are emitted.
+- insert:
+    - id: tool-chaos
+      name: 'dsh-tool-chaos'
+      config:
+        enabled: false
+        dryRun: true
+        seed: 'dsh-tool-chaos'
+        allowGlobalWildcard: false
+        rules: []
+
+    - id: tool-chaos-reporter
+      name: 'dsh-tool-chaos/reporter'
+      disabled: true
+      config:
+        prefix: 'DSH_TOOL_CHAOS_EVENT '
+        includeDryRun: true

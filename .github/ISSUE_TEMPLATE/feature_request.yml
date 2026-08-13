@@ -1,0 +1,31 @@
+name: Feature proposal
+description: Propose a user need, contract change, or integration
+title: "proposal: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: User need
+      description: What resilience question cannot be answered today?
+    validations:
+      required: true
+  - type: textarea
+    id: experiment
+    attributes:
+      label: Minimal experiment and oracle
+      description: Fault, target, steady state, expected recovery, forbidden effects
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Existing alternatives and collision analysis
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and compatibility impact
+    validations:
+      required: true

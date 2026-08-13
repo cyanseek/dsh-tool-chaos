@@ -1,0 +1,25 @@
+# Complete DSH overlay that injects one deterministic fault.
+- id: tool-chaos
+  config:
+    enabled: true
+    dryRun: false
+    seed: 'first-web-error'
+    allowGlobalWildcard: false
+    rules:
+      - id: 'first-web-error'
+        tool: 'web_fetch'
+        action: error
+        scope: root
+        argumentsPattern: ''
+        probability: 1
+        afterMatches: 0
+        every: 1
+        maxInjections: 1
+        delayMs: 1000
+        message: 'deterministic first web_fetch failure'
+
+- id: tool-chaos-reporter
+  disabled: false
+  config:
+    prefix: 'DSH_TOOL_CHAOS_EVENT '
+    includeDryRun: true

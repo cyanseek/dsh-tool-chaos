@@ -1,0 +1,37 @@
+# Directly usable experiment overlay for a narrow retry + latency scenario.
+- id: tool-chaos
+  config:
+    enabled: true
+    dryRun: false
+    seed: 'ci-reliability-v1'
+    allowGlobalWildcard: false
+    rules:
+      - id: 'retry-github'
+        tool: 'github_*'
+        action: error
+        scope: root
+        argumentsPattern: ''
+        probability: 1
+        afterMatches: 0
+        every: 2
+        maxInjections: 3
+        delayMs: 1000
+        message: 'simulated retryable GitHub failure'
+
+      - id: 'timeout-web'
+        tool: 'web_*'
+        action: delay
+        scope: root
+        argumentsPattern: ''
+        probability: 1
+        afterMatches: 0
+        every: 1
+        maxInjections: 1
+        delayMs: 2000
+        message: 'simulated slow web dependency'
+
+- id: tool-chaos-reporter
+  disabled: false
+  config:
+    prefix: 'DSH_TOOL_CHAOS_EVENT '
+    includeDryRun: true

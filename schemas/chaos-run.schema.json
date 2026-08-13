@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/cyanseek/dsh-tool-chaos/main/schemas/chaos-run.schema.json",
+  "title": "DSH Tool Chaos CLI Run Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "tool",
+    "version",
+    "runId",
+    "startedAt",
+    "finishedAt",
+    "mode",
+    "profile",
+    "sourcePatch",
+    "effectivePatch",
+    "task",
+    "command",
+    "process",
+    "chaos",
+    "verdict",
+    "summary"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "tool": { "const": "dsh-tool-chaos" },
+    "version": { "type": "string", "minLength": 1 },
+    "runId": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "finishedAt": { "type": "string", "format": "date-time" },
+    "mode": { "enum": ["baseline", "dry-run", "experiment"] },
+    "profile": { "type": "string", "minLength": 1 },
+    "sourcePatch": { "type": "string", "minLength": 1 },
+    "effectivePatch": { "type": "string", "minLength": 1 },
+    "task": { "type": "string", "minLength": 1 },
+    "command": { "type": "string", "minLength": 1 },
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exitCode",
+        "signal",
+        "timedOut",
+        "stdoutBytes",
+        "stderrBytes",
+        "stdoutSha256",
+        "stderrSha256"
+      ],
+      "properties": {
+        "exitCode": { "type": "integer" },
+        "signal": { "type": ["string", "null"] },
+        "timedOut": { "type": "boolean" },
+        "stdoutBytes": { "type": "integer", "minimum": 0 },
+        "stderrBytes": { "type": "integer", "minimum": 0 },
+        "stdoutSha256": { "$ref": "#/$defs/sha256" },
+        "stderrSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "chaos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["totalDecisions", "injected", "dryRuns", "rules", "decisions", "parseErrors"],
+      "properties": {
+        "totalDecisions": { "type": "integer", "minimum": 0 },
+        "injected": { "type": "integer", "minimum": 0 },
+        "dryRuns": { "type": "integer", "minimum": 0 },
+        "rules": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "decisions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/decision" }
+        },
+        "parseErrors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["payload", "error"],
+            "properties": {
+              "payload": { "type": "string" },
+              "error": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pattern", "matched"],
+      "properties": {
+        "pattern": { "type": "string" },
+        "matched": { "type": "boolean" }
+      }
+    },
+    "verdict": {
+      "enum": ["baseline-passed", "preview", "passed", "failed", "inconclusive"]
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stdout", "stderr", "truncatedAtBytes"],
+      "properties": {
+        "stdout": { "type": "string" },
+        "stderr": { "type": "string" },
+        "truncatedAtBytes": { "type": "integer", "minimum": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plugin",
+        "version",
+        "ruleId",
+        "action",
+        "phase",
+        "tool",
+        "callId",
+        "rootCallId",
+        "nested",
+        "matchIndex",
+        "triggerIndex",
+        "probability",
+        "sample",
+        "fingerprint",
+        "dryRun",
+        "injected",
+        "message"
+      ],
+      "properties": {
+        "plugin": { "const": "dsh-tool-chaos" },
+        "version": { "const": 1 },
+        "ruleId": { "type": "string", "minLength": 1 },
+        "action": { "enum": ["deny", "error", "delay", "abort", "block"] },
+        "phase": { "enum": ["pre", "execute", "post"] },
+        "tool": { "type": "string", "minLength": 1 },
+        "callId": { "type": "string" },
+        "rootCallId": { "type": "string" },
+        "nested": { "type": "boolean" },
+        "matchIndex": { "type": "integer", "minimum": 1 },
+        "triggerIndex": { "type": "integer", "minimum": 1 },
+        "probability": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sample": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 },
+        "fingerprint": { "type": "string", "pattern": "^[0-9a-f]{8}$" },
+        "dryRun": { "type": "boolean" },
+        "injected": { "type": "boolean" },
+        "delayMs": { "type": "integer", "minimum": 1 },
+        "message": { "type": "string" }
+      }
+    }
+  }
+}

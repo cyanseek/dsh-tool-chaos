@@ -1,0 +1,122 @@
+{
+  "name": "dsh-tool-chaos",
+  "version": "0.1.0-next.0",
+  "description": "Deterministic fault injection, autonomous resilience experiments, and machine-readable evidence for the DeepSeek Harness tool pipeline",
+  "author": "cyanseek",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cyanseek/dsh-tool-chaos.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cyanseek/dsh-tool-chaos/issues"
+  },
+  "homepage": "https://github.com/cyanseek/dsh-tool-chaos#readme",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "bin": {
+    "dsh-tool-chaos": "./bin/dsh-tool-chaos.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./engine": {
+      "types": "./lib/engine.d.ts",
+      "default": "./lib/engine.js"
+    },
+    "./core": {
+      "types": "./lib/core.d.ts",
+      "default": "./lib/core.js"
+    },
+    "./reporter": {
+      "types": "./lib/reporter.d.ts",
+      "default": "./lib/reporter.js"
+    },
+    "./prompts/*": "./prompts/*",
+    "./schemas/*": "./schemas/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "src",
+    "cordis.patch.yml",
+    "examples",
+    "prompts",
+    "plugins",
+    ".agents/plugins/marketplace.json",
+    "docs",
+    "README.md",
+    "README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    "GOVERNANCE.md",
+    "ROADMAP.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    ".agents/skills/dsh-chaos-test",
+    "schemas",
+    "templates"
+  ],
+  "sideEffects": false,
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "cordis",
+    "chaos-engineering",
+    "fault-injection",
+    "agent-testing",
+    "resilience-testing",
+    "codex-plugin",
+    "agent-skill",
+    "code-mode",
+    "tool-pipeline"
+  ],
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "verify": "node bin/dsh-tool-chaos.mjs verify --json",
+    "check": "npm run typecheck && npm test && npm run validate:skill && npm run verify && npm pack --dry-run",
+    "prepare": "npm run build",
+    "prepack": "npm run validate:skill && npm run verify",
+    "sync:skill": "node scripts/sync-skill.mjs",
+    "validate:skill": "node scripts/validate-skill.mjs",
+    "doctor": "node bin/dsh-tool-chaos.mjs doctor",
+    "cli": "node bin/dsh-tool-chaos.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1-rc.1 <5",
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.1 <0.2.0",
+    "@deepseek-ai/schemastery": ">=3.18.0 <4"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-llm": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-system-prompt": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
+    "@deepseek-ai/schemastery": "^3.18.1",
+    "@types/node": "^22.20.1",
+    "typescript": "^5.8.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

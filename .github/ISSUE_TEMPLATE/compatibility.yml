@@ -1,0 +1,60 @@
+name: DSH compatibility report
+description: Submit evidence from a clean DSH version/platform combination.
+title: "[compat] DSH <version> on <platform>"
+labels: [compatibility]
+body:
+  - type: input
+    id: dsh
+    attributes:
+      label: Exact DSH version or commit
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Exact plugin version or commit
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS, architecture, Node, package manager
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install source
+      options:
+        - npm package
+        - packed tarball
+        - pinned Git commit
+        - local checkout
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Include dump-config result, dry-run decision, real injection decision, and test command. Link public artifacts when possible.
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict
+      options:
+        - PASS
+        - FAIL
+        - INCONCLUSIVE
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: The run used a disposable profile and synthetic/non-sensitive data.
+          required: true
+        - label: Missing evidence is not represented as a pass.
+          required: true

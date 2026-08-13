@@ -1,0 +1,20 @@
+{
+  "name": "dsh-tool-chaos",
+  "interface": {
+    "displayName": "DSH Tool Chaos"
+  },
+  "plugins": [
+    {
+      "name": "dsh-tool-chaos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/dsh-tool-chaos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

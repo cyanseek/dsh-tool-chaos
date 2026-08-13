@@ -1,0 +1,40 @@
+{
+  "name": "dsh-tool-chaos",
+  "version": "0.1.0-next.0",
+  "description": "Design and run deterministic DeepSeek Harness tool-failure experiments with evidence-backed resilience reports.",
+  "author": {
+    "name": "cyanseek"
+  },
+  "homepage": "https://github.com/cyanseek/dsh-tool-chaos",
+  "repository": "https://github.com/cyanseek/dsh-tool-chaos",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "chaos-engineering",
+    "fault-injection",
+    "resilience-testing",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DSH Tool Chaos",
+    "shortDescription": "Deterministic failure tests for DSH agents and plugins",
+    "longDescription": "Turn a resilience requirement into an isolated baseline, dry-run, real fault injection, and machine-readable PASS/FAIL/INCONCLUSIVE evidence for the DeepSeek Harness tool pipeline.",
+    "developerName": "cyanseek",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Prove this DSH agent retries after one deterministic tool failure.",
+      "Test cooperative cancellation without leaving orphan work.",
+      "Run a Code Mode nested-call resilience experiment."
+    ],
+    "websiteURL": "https://github.com/cyanseek/dsh-tool-chaos",
+    "brandColor": "#E5484D",
+    "screenshots": []
+  }
+}

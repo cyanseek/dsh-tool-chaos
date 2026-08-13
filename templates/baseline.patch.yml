@@ -1,0 +1,14 @@
+# Complete DSH overlay for a no-fault baseline.
+- id: tool-chaos
+  config:
+    enabled: false
+    dryRun: true
+    seed: 'first-web-error'
+    allowGlobalWildcard: false
+    rules: []
+
+- id: tool-chaos-reporter
+  disabled: false
+  config:
+    prefix: 'DSH_TOOL_CHAOS_EVENT '
+    includeDryRun: true

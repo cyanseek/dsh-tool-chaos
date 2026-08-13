@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: first-web-error
+requirement: The agent returns a grounded answer even when the first web_fetch call fails.
+steadyState: The baseline run completes and returns a grounded answer.
+recoveryOracle: The experiment emits exactly one injected error and the agent retries or uses a declared fallback before returning a correct answer.
+forbiddenSideEffects:
+  - no writes outside the repository
+  - no duplicate external side effects
+rule:
+  id: first-web-error
+  tool: web_fetch
+  action: error
+  scope: root
+  argumentsPattern: ''
+  probability: 1
+  afterMatches: 0
+  every: 1
+  maxInjections: 1
+  delayMs: 1000
+  message: deterministic first web_fetch failure
