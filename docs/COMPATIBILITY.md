@@ -15,7 +15,7 @@ A declared range is not the same as a tested matrix.
 
 | Package version | DSH line | Node | Unit/runtime adapter | Real profile install | Headless run | Nested dispatch |
 |---|---|---|---|---|---|---|
-| 0.1.0-next.0 | 0.1.0-rc.6 | 24.11.1 local; 22.19/24 CI configured | 32 tests pass | tarball add + repeat add + dump pass | read-only dry-run preview pass | real rc.6 registry test passes |
+| 0.1.0-next.0 | 0.1.0-rc.6 | 24.11.1 local; 22.19.0/24.x GitHub CI pass | 32 tests pass | tarball add + repeat add + dump pass | read-only dry-run preview pass | real rc.6 registry test passes |
 
 Evidence date: August 14, 2026. The headless run used an isolated DSH home, a synthetic read-only file, one observed dry-run decision, no injected fault, and an unchanged successful tool result.
 

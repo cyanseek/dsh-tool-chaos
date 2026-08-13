@@ -2,6 +2,8 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+[![CI](https://github.com/cyanseek/dsh-tool-chaos/actions/workflows/ci.yml/badge.svg)](https://github.com/cyanseek/dsh-tool-chaos/actions/workflows/ci.yml)
+
 > **Prove your DeepSeek Harness agent survives tool failures.**
 
 `dsh-tool-chaos` turns a resilience requirement into an isolated, deterministic DSH experiment: baseline → dry-run match verification → real fault injection → machine-readable evidence → **PASS / FAIL / INCONCLUSIVE**.
@@ -329,7 +331,7 @@ As of August 14, 2026, the official TypeScript SDK exposes `workingDirectory`, `
 | Surface | Current state |
 |---|---|
 | TypeScript engine/runtime | strict compile; 32 local tests pass, including the real rc.6 registry |
-| Node | 24.11.1 verified locally; 22.19 and 24 are configured in CI |
+| Node | 24.11.1 verified locally; GitHub CI passes on 22.19.0 and 24.x |
 | DSH API | `@deepseek-ai/dsh-tools@0.1.0-rc.6` runtime integration passes |
 | Real DSH consumer | rc.6 tarball install, idempotent profile add, effective-config dump, and headless dry-run preview pass |
 | Codex non-interactive route | implemented with `codex exec`, ephemeral thread, `workspace-write` sandbox |

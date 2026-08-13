@@ -2,6 +2,8 @@
 
 [English](README.md) · **简体中文**
 
+[![CI](https://github.com/cyanseek/dsh-tool-chaos/actions/workflows/ci.yml/badge.svg)](https://github.com/cyanseek/dsh-tool-chaos/actions/workflows/ci.yml)
+
 > **证明你的 DeepSeek Harness Agent 真能扛住工具故障。**
 
 `dsh-tool-chaos` 把一句韧性需求变成一个隔离、确定性、可复现的 DSH 实验：**基线 → dry-run 命中验证 → 真实故障注入 → 机器证据 → PASS / FAIL / INCONCLUSIVE**。
@@ -329,7 +331,7 @@ console.log(result.finalResponse)
 | 表面 | 当前状态 |
 |---|---|
 | TypeScript 引擎/运行时 | 严格编译；32 项本地测试通过，包含真实 rc.6 registry |
-| Node | 已在 24.11.1 本地验证；CI 配置 22.19 与 24 |
+| Node | 已在 24.11.1 本地验证；GitHub CI 的 22.19.0 与 24.x 均通过 |
 | DSH API | `@deepseek-ai/dsh-tools@0.1.0-rc.6` 运行时集成通过 |
 | 真实 DSH consumer | rc.6 tarball 安装、profile 幂等添加、有效配置 dump 与 headless dry-run preview 均通过 |
 | Codex 非交互入口 | 使用 `codex exec`、ephemeral thread、`workspace-write` sandbox |
