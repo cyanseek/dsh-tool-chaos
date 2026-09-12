@@ -19,7 +19,11 @@ A declared range is not the same as a tested matrix.
 
 Evidence date: August 14, 2026. The headless run used an isolated DSH home, a synthetic read-only file, one observed dry-run decision, no injected fault, and an unchanged successful tool result. The GitHub-source gate pinned commit `30221b008cd4b7a52291cdffbf8e26ce80180b2c`; pnpm required the exact codeload package key under profile-local `allowBuilds` before running the Git dependency's `prepare` script.
 
-Update this table only with stored CI or release evidence.
+## Development refresh — September 12, 2026
+
+Windows Node.js `24.11.1`, DSH tools/LLM/system-prompt `0.1.0-rc.8`: `npm run check` passes strict typechecking, build, all 32 unit/CLI/real-runtime tests, Skill validation, verification, and tarball inspection. The real rc.8 registry covers nested dispatch. Real-profile installation and headless execution were not repeated for rc.8; the release matrix above remains the August rc.6 evidence.
+
+Update the release matrix only with stored CI or release evidence.
 
 ## Developer-preview policy
 

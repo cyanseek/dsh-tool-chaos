@@ -33,8 +33,8 @@ async function setup(config) {
   return ctx
 }
 
-test('real DSH rc.6 registry preserves dry-run behavior and emits evidence', async () => {
-  assert.equal(toolsPackage.version, '0.1.0-rc.6')
+test('real DSH rc.8 registry preserves dry-run behavior and emits evidence', async () => {
+  assert.equal(toolsPackage.version, '0.1.0-rc.8')
   const ctx = await setup({
     enabled: true,
     dryRun: true,
@@ -52,7 +52,7 @@ test('real DSH rc.6 registry preserves dry-run behavior and emits evidence', asy
   assert.equal(decisions[0].injected, false)
 })
 
-test('real DSH rc.6 registry maps deny, error, delay, and block to their native phases', async () => {
+test('real DSH rc.8 registry maps deny, error, delay, and block to their native phases', async () => {
   const cases = [
     { action: 'deny', expectedPhase: 'pre', bodyCalls: 0, code: undefined },
     { action: 'error', expectedPhase: 'execute', bodyCalls: 0, code: 'CHAOS_INJECTED' },
@@ -87,7 +87,7 @@ test('real DSH rc.6 registry maps deny, error, delay, and block to their native 
   }
 })
 
-test('real DSH rc.6 registry abort reaches quiescence and restores the upstream signal', async () => {
+test('real DSH rc.8 registry abort reaches quiescence and restores the upstream signal', async () => {
   const ctx = await setup({
     enabled: true,
     dryRun: false,
@@ -110,7 +110,7 @@ test('real DSH rc.6 registry abort reaches quiescence and restores the upstream 
   assert.equal(observedExecution?.signal, upstream)
 })
 
-test('real DSH rc.6 registry distinguishes nested Code Mode-style dispatch identity', async () => {
+test('real DSH rc.8 registry distinguishes nested Code Mode-style dispatch identity', async () => {
   const ctx = await setup({
     enabled: true,
     dryRun: false,

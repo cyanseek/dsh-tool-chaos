@@ -226,7 +226,7 @@ const decision = engine.decide('execute', {
 |---|---|
 | 测试 | 严格 TypeScript 编译和 32 项单元/CLI/真实运行时测试通过 |
 | Node | 本地 24.11.1；GitHub CI 的 22.19.0 与 24.x 通过 |
-| DSH | `@deepseek-ai/dsh-tools@0.1.0-rc.6` 运行时集成通过 |
+| DSH 开发快照 | Windows Node 24.11.1 下的 `@deepseek-ai/dsh-tools@0.1.0-rc.8` 运行时集成和全部 32 项测试通过（2026 年 9 月 12 日） |
 | Tarball consumer | 安装、重复添加、配置 dump 和只读 headless dry-run preview 通过 |
 | GitHub 源码 | 固定 commit 安装、重复安装、配置 dump、卸载和重装在 pnpm 11.7.0 下通过 |
 | npm | 尚未发布，不宣称 npm 可用 |

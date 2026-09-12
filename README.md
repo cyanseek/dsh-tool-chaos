@@ -226,7 +226,7 @@ Production/shared profiles, external mutations, credentials, broad targeting, or
 |---|---|
 | Tests | Strict TypeScript compile and 32 unit/CLI/real-runtime tests pass |
 | Node | 24.11.1 locally; GitHub CI passes on 22.19.0 and 24.x |
-| DSH | `@deepseek-ai/dsh-tools@0.1.0-rc.6` runtime integration passes |
+| DSH development snapshot | `@deepseek-ai/dsh-tools@0.1.0-rc.8` runtime integration and all 32 tests pass on Windows Node 24.11.1 (September 12, 2026) |
 | Tarball consumer | Install, repeated add, config dump, and read-only headless dry-run preview pass |
 | GitHub source | Pinned commit install, repeated install, config dump, uninstall, and reinstall pass with pnpm 11.7.0 |
 | npm | Not published; no npm availability claim is made |

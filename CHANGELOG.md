@@ -4,6 +4,10 @@ All notable changes are documented here. The format follows Keep a Changelog and
 
 ## [Unreleased]
 
+### Changed
+
+- Refresh development DSH tools, LLM, and system-prompt dependencies to rc.8, with all 32 Windows unit/CLI/runtime tests passing. Preserve the version boundary of earlier real-profile and headless evidence.
+
 ### Added
 
 - Codex plugin marketplace layout and `$dsh-chaos-test` Agent Skill.
