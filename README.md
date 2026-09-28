@@ -1,5 +1,7 @@
 # dsh-tool-chaos
 
+> Development version `0.1.0-next.1` (GitHub source; no npm release): tested locally on Windows Node.js 24.11.1 with DSH `0.1.7-rc.2` (2026-09-28). Updated ToolCallId integration and TypeScript 7; fault injection remains disabled by default. Model-backed end-to-end and native macOS runs have not been repeated.
+
 **English** · [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/cyanseek/dsh-tool-chaos/actions/workflows/ci.yml/badge.svg)](https://github.com/cyanseek/dsh-tool-chaos/actions/workflows/ci.yml)
@@ -8,7 +10,7 @@
 
 `dsh-tool-chaos` runs an isolated DSH experiment through **baseline → dry-run → fault injection → PASS / FAIL / INCONCLUSIVE**. It helps plugin and Agent authors verify retry, fallback, cancellation, policy-denial, and untrusted-result behavior before those paths fail unexpectedly.
 
-Status: **`0.1.0-next.0` prerelease**. DSH is still in developer preview, so pin versions and review the [tested compatibility matrix](docs/COMPATIBILITY.md).
+Status: **`0.1.0-next.1` development candidate (unreleased)**. DSH is still in developer preview, so pin versions and review the [tested compatibility matrix](docs/COMPATIBILITY.md).
 
 ## Highlights
 
@@ -29,7 +31,7 @@ npm ci
 npm run build
 npm pack --silent
 
-dsh plugin --profile chaos-demo add ./dsh-tool-chaos-0.1.0-next.0.tgz
+dsh plugin --profile chaos-demo add ./dsh-tool-chaos-0.1.0-next.1.tgz
 dsh --profile chaos-demo --dump-config
 ```
 
@@ -226,7 +228,7 @@ Production/shared profiles, external mutations, credentials, broad targeting, or
 |---|---|
 | Tests | Strict TypeScript compile and 32 unit/CLI/real-runtime tests pass |
 | Node | 24.11.1 locally; GitHub CI passes on 22.19.0 and 24.x |
-| DSH development snapshot | `@deepseek-ai/dsh-tools@0.1.0-rc.8` runtime integration and all 32 tests pass on Windows Node 24.11.1 (September 12, 2026) |
+| DSH development snapshot | `@deepseek-ai/dsh-tools@0.1.7-rc.2` runtime integration and all 32 tests pass on Windows Node 24.11.1 (September 28, 2026) |
 | Tarball consumer | Install, repeated add, config dump, and read-only headless dry-run preview pass |
 | GitHub source | Pinned commit install, repeated install, config dump, uninstall, and reinstall pass with pnpm 11.7.0 |
 | npm | Not published; no npm availability claim is made |

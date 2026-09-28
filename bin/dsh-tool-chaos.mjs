@@ -893,7 +893,7 @@ function verifyRepository(args) {
   const skillPath = join(packageRoot, 'plugins', 'dsh-tool-chaos', 'skills', 'dsh-chaos-test', 'SKILL.md')
   if (existsSync(skillPath)) {
     const skill = readFileSync(skillPath, 'utf8')
-    if (!skill.startsWith('---\nname: dsh-chaos-test\n')) errors.push('consumer skill frontmatter/name is invalid')
+    if (!/^---\r?\nname: dsh-chaos-test\r?\n/.test(skill)) errors.push('consumer skill frontmatter/name is invalid')
     if (!/description:\s*.+/m.test(skill)) errors.push('consumer skill description is missing')
   }
   const report = { valid: errors.length === 0, errors }

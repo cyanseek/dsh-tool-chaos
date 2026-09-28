@@ -1,5 +1,7 @@
 # dsh-tool-chaos
 
+> 开发版本 `0.1.0-next.1`（GitHub 源码版，未发布 npm 包）：2026-09-28 在 Windows Node.js 24.11.1、DSH `0.1.7-rc.2` 上完成本地验证。适配 ToolCallId 和 TypeScript 7；故障注入继续默认关闭。 本轮未重跑真实模型端到端及原生 macOS 验证。
+
 [English](README.md) · **简体中文**
 
 [![CI](https://github.com/cyanseek/dsh-tool-chaos/actions/workflows/ci.yml/badge.svg)](https://github.com/cyanseek/dsh-tool-chaos/actions/workflows/ci.yml)
@@ -8,7 +10,7 @@
 
 `dsh-tool-chaos` 在隔离 DSH 环境中执行完整实验：**基线 → dry-run → 故障注入 → PASS / FAIL / INCONCLUSIVE**。它帮助插件与 Agent 作者在故障真正发生前，验证重试、fallback、取消、策略拒绝和不可信结果处理是否符合预期。
 
-当前状态：**`0.1.0-next.0` 预发布版**。DSH 仍处于 developer preview，请固定版本并查看[已验证兼容矩阵](docs/COMPATIBILITY.md)。
+当前状态：**`0.1.0-next.1` 开发候选版（未发布）**。DSH 仍处于 developer preview，请固定版本并查看[已验证兼容矩阵](docs/COMPATIBILITY.md)。
 
 ## 核心能力
 
@@ -29,7 +31,7 @@ npm ci
 npm run build
 npm pack --silent
 
-dsh plugin --profile chaos-demo add ./dsh-tool-chaos-0.1.0-next.0.tgz
+dsh plugin --profile chaos-demo add ./dsh-tool-chaos-0.1.0-next.1.tgz
 dsh --profile chaos-demo --dump-config
 ```
 
@@ -226,7 +228,7 @@ const decision = engine.decide('execute', {
 |---|---|
 | 测试 | 严格 TypeScript 编译和 32 项单元/CLI/真实运行时测试通过 |
 | Node | 本地 24.11.1；GitHub CI 的 22.19.0 与 24.x 通过 |
-| DSH 开发快照 | Windows Node 24.11.1 下的 `@deepseek-ai/dsh-tools@0.1.0-rc.8` 运行时集成和全部 32 项测试通过（2026 年 9 月 12 日） |
+| DSH 开发快照 | Windows Node 24.11.1 下的 `@deepseek-ai/dsh-tools@0.1.7-rc.2` 运行时集成和全部 32 项测试通过（2026 年 9 月 28 日） |
 | Tarball consumer | 安装、重复添加、配置 dump 和只读 headless dry-run preview 通过 |
 | GitHub 源码 | 固定 commit 安装、重复安装、配置 dump、卸载和重装在 pnpm 11.7.0 下通过 |
 | npm | 尚未发布，不宣称 npm 可用 |

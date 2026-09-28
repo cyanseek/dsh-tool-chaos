@@ -1,6 +1,6 @@
 {
   "name": "dsh-tool-chaos",
-  "version": "0.1.0-next.0",
+  "version": "0.1.0-next.1",
   "description": "Deterministic fault injection, autonomous resilience experiments, and machine-readable evidence for the DeepSeek Harness tool pipeline",
   "author": "cyanseek",
   "repository": {
@@ -100,18 +100,18 @@
     "cli": "node bin/dsh-tool-chaos.mjs"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.0.1-rc.1 <5",
-    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.1 <0.2.0",
-    "@deepseek-ai/schemastery": ">=3.18.0 <4"
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-tools": "0.1.7-rc.2",
+    "@deepseek-ai/schemastery": "~3.18.4"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-llm": "^0.1.0-rc.8",
-    "@deepseek-ai/dsh-system-prompt": "^0.1.0-rc.8",
-    "@deepseek-ai/dsh-tools": "^0.1.0-rc.8",
-    "@deepseek-ai/schemastery": "^3.18.1",
-    "@types/node": "^22.20.1",
-    "typescript": "^5.8.3"
+    "@deepseek-ai/cordis": "4.0.4",
+    "@deepseek-ai/dsh-llm": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-system-prompt": "0.1.7-rc.2",
+    "@deepseek-ai/dsh-tools": "0.1.7-rc.2",
+    "@deepseek-ai/schemastery": "3.18.4",
+    "@types/node": "22.20.2",
+    "typescript": "7.0.2"
   },
   "dsh": {
     "bundle": {

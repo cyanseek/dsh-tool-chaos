@@ -4,6 +4,12 @@ All notable changes are documented here. The format follows Keep a Changelog and
 
 ## [Unreleased]
 
+### 0.1.0-next.1 candidate — 2026-09-28
+
+- Target DSH 0.1.7-rc.2; prior compatibility evidence remains historical.
+- Updated ToolCallId integration and TypeScript 7; fault injection remains disabled by default.
+
+
 ### Changed
 
 - Refresh development DSH tools, LLM, and system-prompt dependencies to rc.8, with all 32 Windows unit/CLI/runtime tests passing. Preserve the version boundary of earlier real-profile and headless evidence.

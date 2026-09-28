@@ -1,11 +1,16 @@
 # Compatibility
 
+## Current candidate — September 28, 2026
+
+Windows Node.js 24.11.1 and real DSH ToolRuntime 0.1.7-rc.2: 32 tests, strict typecheck, build, Skill validation, CLI verification and package inspection pass. TypeScript 7.0.2 uses explicit Node 22 types. PTC tests use a synthetic execution provider with the real registry; they do not represent a live model run. New Linux/macOS and model-backed end-to-end validation remains pending. Isolated real DSH 0.1.7-rc.2 tarball installation, effective-config inspection, and removal also pass. All older rows below are historical evidence.
+
+
 ## Declared peer range
 
 ```text
-@deepseek-ai/cordis        >=4.0.1-rc.1 <5
-@deepseek-ai/dsh-tools     >=0.1.0-rc.1 <0.2.0
-@deepseek-ai/schemastery   >=3.18.0 <4
+@deepseek-ai/cordis        ~4.0.4
+@deepseek-ai/dsh-tools     0.1.7-rc.2
+@deepseek-ai/schemastery   ~3.18.4
 Node                       ^22.19.0 || >=24
 ```
 

@@ -4,7 +4,7 @@ description: Design, install, run, and report deterministic DeepSeek Harness too
 license: MIT
 metadata:
   author: cyanseek
-  version: "0.1.0-next.0"
+  version: "0.1.0-next.1"
 ---
 
 # DSH Chaos Test

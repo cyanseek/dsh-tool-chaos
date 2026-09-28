@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { Context } from '@deepseek-ai/cordis'
-import { CallId } from '@deepseek-ai/dsh-llm'
+import { ToolCallId } from '@deepseek-ai/dsh-llm'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime, { defineTool } from '@deepseek-ai/dsh-tools'
 import { apply } from '../lib/runtime.js'
@@ -33,8 +33,8 @@ async function setup(config) {
   return ctx
 }
 
-test('real DSH rc.8 registry preserves dry-run behavior and emits evidence', async () => {
-  assert.equal(toolsPackage.version, '0.1.0-rc.8')
+test('real DSH 0.1.7-rc.2 registry preserves dry-run behavior and emits evidence', async () => {
+  assert.equal(toolsPackage.version, '0.1.7-rc.2')
   const ctx = await setup({
     enabled: true,
     dryRun: true,
@@ -44,15 +44,15 @@ test('real DSH rc.8 registry preserves dry-run behavior and emits evidence', asy
   ctx.on('tool-chaos/decision', decision => decisions.push(decision))
   ctx.tools.register(textTool('echo', async () => 'ok'))
 
-  const result = await ctx.tools.execute({ signal: signal(), callId: CallId('dry-root'), name: 'echo', arguments: {} })
-  assert.equal(result.isError, false)
+  const result = await ctx.tools.execute({ signal: signal(), callId: ToolCallId('dry-root'), name: 'echo', arguments: {} })
+  assert.equal(result.isError, false, JSON.stringify(result))
   assert.equal(result.value, 'ok')
   assert.equal(decisions.length, 1)
   assert.equal(decisions[0].dryRun, true)
   assert.equal(decisions[0].injected, false)
 })
 
-test('real DSH rc.8 registry maps deny, error, delay, and block to their native phases', async () => {
+test('real DSH 0.1.7-rc.2 registry maps deny, error, delay, and block to their native phases', async () => {
   const cases = [
     { action: 'deny', expectedPhase: 'pre', bodyCalls: 0, code: undefined },
     { action: 'error', expectedPhase: 'execute', bodyCalls: 0, code: 'CHAOS_INJECTED' },
@@ -76,7 +76,7 @@ test('real DSH rc.8 registry maps deny, error, delay, and block to their native 
 
     const result = await ctx.tools.execute({
       signal: signal(),
-      callId: CallId(`root-${fixture.action}`),
+      callId: ToolCallId(`root-${fixture.action}`),
       name: 'target',
       arguments: {},
     })
@@ -87,7 +87,7 @@ test('real DSH rc.8 registry maps deny, error, delay, and block to their native 
   }
 })
 
-test('real DSH rc.8 registry abort reaches quiescence and restores the upstream signal', async () => {
+test('real DSH 0.1.7-rc.2 registry abort reaches quiescence and restores the upstream signal', async () => {
   const ctx = await setup({
     enabled: true,
     dryRun: false,
@@ -103,14 +103,14 @@ test('real DSH rc.8 registry abort reaches quiescence and restores the upstream 
   }))
 
   const upstream = signal()
-  const result = await ctx.tools.execute({ signal: upstream, callId: CallId('root-abort'), name: 'wait', arguments: {} })
+  const result = await ctx.tools.execute({ signal: upstream, callId: ToolCallId('root-abort'), name: 'wait', arguments: {} })
   assert.equal(result.isError, true)
   assert.equal(result.error?.info?.code, 'CHAOS_ABORTED')
   assert.equal(settled, true)
   assert.equal(observedExecution?.signal, upstream)
 })
 
-test('real DSH rc.8 registry distinguishes nested Code Mode-style dispatch identity', async () => {
+test('real DSH 0.1.7-rc.2 registry distinguishes nested Code Mode-style dispatch identity', async () => {
   const ctx = await setup({
     enabled: true,
     dryRun: false,
@@ -122,7 +122,7 @@ test('real DSH rc.8 registry distinguishes nested Code Mode-style dispatch ident
   ctx.tools.register(textTool('outer', async (_args, exec) => {
     const nested = await ctx.tools.execute({
       signal: exec.signal,
-      callId: CallId('nested-call'),
+      callId: ToolCallId('nested-call'),
       rootCallId: exec.rootCallId,
       parent: exec.token,
       name: 'inner',
@@ -131,9 +131,9 @@ test('real DSH rc.8 registry distinguishes nested Code Mode-style dispatch ident
     return nested.isError ? 'recovered' : 'unexpected-success'
   }))
 
-  const direct = await ctx.tools.execute({ signal: signal(), callId: CallId('direct-inner'), name: 'inner', arguments: {} })
+  const direct = await ctx.tools.execute({ signal: signal(), callId: ToolCallId('direct-inner'), name: 'inner', arguments: {} })
   assert.equal(direct.isError, false)
-  const outer = await ctx.tools.execute({ signal: signal(), callId: CallId('outer-root'), name: 'outer', arguments: {} })
+  const outer = await ctx.tools.execute({ signal: signal(), callId: ToolCallId('outer-root'), name: 'outer', arguments: {} })
   assert.equal(outer.isError, false)
   assert.equal(outer.value, 'recovered')
   assert.equal(decisions.length, 1)

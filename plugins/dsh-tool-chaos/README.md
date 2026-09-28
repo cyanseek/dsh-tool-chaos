@@ -15,7 +15,7 @@ From this repository checkout, install the managed plugin and standalone Skill f
 npm run build
 npm pack --silent
 node bin/dsh-tool-chaos.mjs setup \
-  --source ./dsh-tool-chaos-0.1.0-next.0.tgz \
+  --source ./dsh-tool-chaos-0.1.0-next.1.tgz \
   --codex
 ```
 
